@@ -1,8 +1,10 @@
 <?php
-include('config/db.php');
+
+require_once 'config/auth.php';
 
 $errors = ['name' => '', 'description' => '', 'ingridient' => ''];
 $name = $description = $ingridient = '';
+$user_id = current_user()['id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name        = trim($_POST['name'] ?? '');
@@ -18,8 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $description = mysqli_real_escape_string($conn, $description);
         $ingridient  = mysqli_real_escape_string($conn, $ingridient);
 
-        $sql = "INSERT INTO cookies (name, description, ingridient)
-                VALUES ('$name', '$description', '$ingridient')";
+        $sql = "INSERT INTO cookies (name, discription, ingridient, user_id)
+                VALUES ('$name', '$description', '$ingridient', $user_id)";
 
         if (mysqli_query($conn, $sql)) {
             header('Location: index.php');

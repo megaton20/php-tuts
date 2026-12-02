@@ -40,6 +40,16 @@ if (!$cookie) {
     <a class="btn waves-effect waves-light deep-orange" href="index.php">
         <i class="fa-solid fa-arrow-left"></i> Back
     </a>
+
+    <?php if (can_modify_cookie($cookie)): ?>
+    <a href="edit.php?id=<?php echo (int)$cookie['id']; ?>" class="btn deep-orange">Edit</a>
+    <form method="POST" action="delete.php" style="display:inline">
+        <input type="hidden" name="id" value="<?php echo (int)$cookie['id']; ?>">
+        <input type="hidden" name="csrf" value="<?php echo csrf_token(); ?>">
+            <button class="btn red" type="submit">Delete</button>
+        </form>
+    <?php endif; ?>
+
 </div>
 
 <?php include('template/footer.php'); ?>
